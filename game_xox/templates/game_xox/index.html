@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game XOX</title>
+    <link rel="stylesheet" href="{% static 'game_xox/xox.css' %}">
+</head>
+<body>
+    <main class="box">
+        <h1>Game XOX / Tic Tac Toe</h1>
+        <hr>
+        <div id="game-board" class="grid">
+            <div data-cell-index="0" class="kotak"></div>
+            <div data-cell-index="1" class="kotak"></div>
+            <div data-cell-index="2" class="kotak"></div>
+            <div data-cell-index="3" class="kotak"></div>
+            <div data-cell-index="4" class="kotak"></div>
+            <div data-cell-index="5" class="kotak"></div>
+            <div data-cell-index="6" class="kotak"></div>
+            <div data-cell-index="7" class="kotak"></div>
+            <div data-cell-index="8" class="kotak"></div>
+        </div>
+        <button id="game-restart-button" class="reset">Restart Game</button>
+    </main>
+</body>
+</html>
