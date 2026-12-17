@@ -12,29 +12,45 @@
         <h1>Game XOX / Tic Tac Toe</h1>
         <hr>
 
-        <!-- Bagian Status Giliran / Pemenang -->
-        <div class="status">
-            {% if pemenang == 'Seri' %}
-                <h2>Permainan Seri!</h2>
-            {% elif pemenang %}
-                <h2>Pemenang: {{ pemenang }}!</h2>
-            {% else %}
-                <h2>Giliran: Pemain {{ giliran }}</h2>
-            {% endif %}
-        </div>
-        
-        <form method="post">
-            {% csrf_token %}
-            <div class="grid">
-                {% for isi in papan %}
-                    <button type="submit" name="cell" value="{{ forloop.counter0 }}" class="kotak">
-                        {{ isi }}
-                    </button>
-                {% endfor %}
+        {% if not mode %}
+            <h2>Pilih tingkat kesulitan CPU</h2>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" name="mode" value="easy" class="reset">Mudah</button>
+                <button type="submit" name="mode" value="hard" class="reset">Sulit</button>
+            </form>
+        {% else %}
+            <p>
+                Mode:
+                {% if mode == 'easy' %}Mudah (acak){% else %}Sulit {% endif %}
+            </p>
+
+            <div class="status">
+                {% if pemenang == 'Seri' %}
+                    <h2>Permainan Seri!</h2>
+                {% elif pemenang %}
+                    <h2>Pemenang: {{ pemenang }}!</h2>
+                {% else %}
+                    <h2>Giliran: Pemain ({{ giliran }})</h2>
+                    <p>CPU (O) bergerak otomatis setelah pemain.</p>
+                {% endif %}
             </div>
 
-            <button type="submit" name="action" value="restart" class="reset">Restart Game</button>
-        </form>
+            <form method="post">
+                {% csrf_token %}
+                <div class="grid">
+                    {% for isi in papan %}
+                        <button type="submit" name="cell" value="{{ forloop.counter0 }}" class="kotak"
+                            {% if pemenang %}disabled{% endif %}>
+                            {{ isi }}
+                        </button>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" name="action" value="restart" class="reset">Restart Game</button>
+                <button type="submit" name="action" value="menu" class="reset">Back to Menu</button>
+            </form>
+        {% endif %}
     </div>
 </body>
 </html>
