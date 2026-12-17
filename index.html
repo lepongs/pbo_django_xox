@@ -7,21 +7,24 @@
     <link rel="stylesheet" href="xox.css">
 </head>
 <body>
-    <h1>Game XOX / Tic Tac Toe</h1>
-    <hr>
-    <br>
-    <div id="game-board">
-        <div data-cell-index="0" class="game-cell"></div>
-        <div data-cell-index="1" class="game-cell"></div>
-        <div data-cell-index="2" class="game-cell"></div>
-        <div data-cell-index="3" class="game-cell"></div>
-        <div data-cell-index="4" class="game-cell"></div>
-        <div data-cell-index="5" class="game-cell"></div>
-        <div data-cell-index="6" class="game-cell"></div>
-        <div data-cell-index="7" class="game-cell"></div>
-        <div data-cell-index="8" class="game-cell"></div>
+    <div class="box">
+        <h1>Game XOX / Tic Tac Toe</h1>
+        <hr>
+
+        <form method="post">
+            <div class="grid">
+                <button type="submit" name="cell" value="0" class="kotak"></button>
+                <button type="submit" name="cell" value="1" class="kotak"></button>
+                <button type="submit" name="cell" value="2" class="kotak"></button>
+                <button type="submit" name="cell" value="3" class="kotak"></button>
+                <button type="submit" name="cell" value="4" class="kotak"></button>
+                <button type="submit" name="cell" value="5" class="kotak"></button>
+                <button type="submit" name="cell" value="6" class="kotak"></button>
+                <button type="submit" name="cell" value="7" class="kotak"></button>
+                <button type="submit" name="cell" value="8" class="kotak"></button>
+            </div>
+            <button type="submit" name="action"  value="restart" class="reset">Restart Game</button>
+        </form>
     </div>
-    <button id="game-restart-button">Restart Game</button>
-    <script src=""></script>
 </body>
 </html>
