@@ -11,19 +11,26 @@
     <div class="box">
         <h1>Game XOX / Tic Tac Toe</h1>
         <hr>
+
+        <!-- Bagian Status Giliran / Pemenang -->
+        <div class="status">
+            {% if pemenang == 'Seri' %}
+                <h2>Permainan Seri!</h2>
+            {% elif pemenang %}
+                <h2>Pemenang: Pemain {{ pemenang }}!</h2>
+            {% else %}
+                <h2>Giliran: Pemain {{ giliran }}</h2>
+            {% endif %}
+        </div>
         
         <form method="post">
             {% csrf_token %}
             <div class="grid">
-                <button type="submit" name="cell" value="0" class="kotak"></button>
-                <button type="submit" name="cell" value="1" class="kotak"></button>
-                <button type="submit" name="cell" value="2" class="kotak"></button>
-                <button type="submit" name="cell" value="3" class="kotak"></button>
-                <button type="submit" name="cell" value="4" class="kotak"></button>
-                <button type="submit" name="cell" value="5" class="kotak"></button>
-                <button type="submit" name="cell" value="6" class="kotak"></button>
-                <button type="submit" name="cell" value="7" class="kotak"></button>
-                <button type="submit" name="cell" value="8" class="kotak"></button>
+                {% for isi in papan %}
+                    <button type="submit" name="cell" value="{{ forloop.counter0 }}" class="kotak">
+                        {{ isi }}
+                    </button>
+                {% endfor %}
             </div>
 
             <button type="submit" name="action" value="restart" class="reset">Restart Game</button>
