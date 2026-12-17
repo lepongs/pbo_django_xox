@@ -63,6 +63,7 @@ def reset_papan(request):
 # Fungsi untuk memproses langkah pemain pada indeks kotak yang diklik dan mengecek hasil permainan
 def langkah(request, indeks):
     papan = request.session["papan"]
+    giliran = request.session["giliran"]
     mode = request.session.get("mode")
 
     if not 0 <= indeks < len(papan):
@@ -70,15 +71,23 @@ def langkah(request, indeks):
 
     if papan[indeks] != "" or request.session.get("pemenang") is not None:
         return
-    if mode not in ("easy", "hard"):
+    if mode not in ("easy", "hard", "players"):
         return
 
-    papan[indeks] = "X"
+    papan[indeks] = giliran
 
     if cek_menang(papan):
-        request.session["pemenang"] = "Pemain (X)"
+        request.session["pemenang"] = (
+            f"Pemain ({giliran})" if mode == "players" else "Pemain (X)"
+        )
     elif "" not in papan:
         request.session["pemenang"] = "Seri"
+
+    #menambahkan logika mode 2 player
+    elif mode == "players":
+        request.session["giliran"] = "O" if giliran == "X" else "X"
+
+    #menambahkan logika dari pilihan mode CPU mudah atau sulit 
     else:
         if mode == "easy":
             indeks_cpu = pilih_langkah_mudah(papan)

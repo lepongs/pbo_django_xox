@@ -13,16 +13,19 @@
         <hr>
 
         {% if not mode %}
-            <h2>Pilih tingkat kesulitan CPU</h2>
+            <h2>Pilih mode permainan</h2>
             <form method="post">
                 {% csrf_token %}
                 <button type="submit" name="mode" value="easy" class="reset">Mudah</button>
                 <button type="submit" name="mode" value="hard" class="reset">Sulit</button>
+                <button type="submit" name="mode" value="players" class="reset">2 Pemain</button>
             </form>
         {% else %}
             <p>
                 Mode:
-                {% if mode == 'easy' %}Mudah (acak){% else %}Sulit {% endif %}
+                {% if mode == 'easy' %}Mudah (acak)
+                {% elif mode == 'hard' %}Sulit
+                {% else %}2 Pemain{% endif %}
             </p>
 
             <div class="status">
@@ -32,7 +35,9 @@
                     <h2>Pemenang: {{ pemenang }}!</h2>
                 {% else %}
                     <h2>Giliran: Pemain ({{ giliran }})</h2>
-                    <p>CPU (O) bergerak otomatis setelah pemain.</p>
+                    {% if mode != 'players' %}
+                        <p>CPU (O) bergerak otomatis setelah pemain.</p>
+                    {% endif %}
                 {% endif %}
             </div>
 

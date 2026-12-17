@@ -1,10 +1,11 @@
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from .cek_papan import pilih_langkah_mudah, pilih_langkah_sulit
+from .cek_papan import langkah, pilih_langkah_mudah, pilih_langkah_sulit
 
-
+#memilih langkah/tingkat kesulitan permainan
 class CpuDifficultyTests(SimpleTestCase):
     def test_easy_chooses_randomly_from_empty_cells(self):
         papan = ["O", "O", "", "X", "X", "", "", "", ""]
@@ -29,3 +30,26 @@ class CpuDifficultyTests(SimpleTestCase):
 
         self.assertIsNone(pilih_langkah_mudah(papan))
         self.assertIsNone(pilih_langkah_sulit(papan))
+
+#Memilih untuk bermain antar pemain dalam permainan
+class TwoPlayerModeTests(SimpleTestCase):
+    def setUp(self):
+        self.request = SimpleNamespace(session={
+            "papan": [""] * 9,
+            "giliran": "X",
+            "pemenang": None,
+            "mode": "players",
+        })
+
+    def test_players_take_turns_without_cpu(self):
+        langkah(self.request, 0)
+        langkah(self.request, 1)
+
+        self.assertEqual(self.request.session["papan"][:2], ["X", "O"])
+        self.assertEqual(self.request.session["giliran"], "X")
+
+    def test_winner_is_recorded_as_the_player_symbol(self):
+        for indeks in (0, 3, 1, 4, 2):
+            langkah(self.request, indeks)
+
+        self.assertEqual(self.request.session["pemenang"], "Pemain (X)")

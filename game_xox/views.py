@@ -17,7 +17,7 @@ def halaman_game(request):
             return redirect('index')
 
         mode = request.POST.get('mode')
-        if mode in ('easy', 'hard'):
+        if mode in ('easy', 'hard', 'players'):
             reset_papan(request)
             request.session['mode'] = mode
         else:
