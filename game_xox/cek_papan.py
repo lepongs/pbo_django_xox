@@ -21,6 +21,25 @@ def cek_menang(papan):
     # Mengembalikan False jika tidak ada pola kemenangan yang terpenuhi
     return False
 
+#Menambahkan fungsi logika CPU
+import random
+def random_choice(papan):
+    kosong = [i for i, isi in enumerate(papan) if isi == ""]
+
+    if not kosong:
+        return None
+
+    # List untuk mendahulukan langkah menang untuk O(CPU), lalu cegah X(Pemain) menang.
+    for simbol in ("O", "X"):
+        for indeks in kosong:
+            papan_coba = papan.copy()
+            papan_coba[indeks] = simbol
+
+            if cek_menang(papan_coba):
+                return indeks
+
+    return random.choice(kosong)
+
 # Fungsi untuk menginisialisasi papan, giliran awal, dan status pemenang di session jika permainan belum dimulai
 def papan_xox(request):
 	if 'papan' not in request.session:
@@ -31,28 +50,39 @@ def papan_xox(request):
 # Fungsi untuk mereset papan, giliran, dan pemenang di session kembali ke kondisi awal
 def reset_papan(request):
 	request.session['papan'] = [""] * 9
-	request.session['giliran'] = 'X'
+	request.session['giliran'] = '(X)'
 	request.session['pemenang'] = None
 
 # Fungsi untuk memproses langkah pemain pada indeks kotak yang diklik dan mengecek hasil permainan
 def langkah(request, indeks):
-	papan = request.session['papan']
-	giliran = request.session['giliran']
+    papan = request.session["papan"]
 
-	if "" == papan[indeks] and request.session.get('pemenang') == None:
-		papan[indeks] = giliran
-		request.session['papan'] = papan
-	
-		if cek_menang(papan) == True:
-			request.session['pemenang'] = giliran
+    if not 0 <= indeks < len(papan):
+        return
 
-		elif "" not in papan:
-			request.session['pemenang'] = 'Seri'
+    if papan[indeks] != "" or request.session.get("pemenang") is not None:
+        return
 
-		else:
-			if giliran == 'X':
-				request.session['giliran'] = 'O'
+    papan[indeks] = "X"
 
-			else:
-				request.session['giliran'] = 'X'
+    if cek_menang(papan):
+        request.session["pemenang"] = " Pemain"
+    elif "" not in papan:
+        request.session["pemenang"] = "Seri"
+    else:
+        indeks_cpu = random_choice(papan)
+
+        if indeks_cpu is None:
+            request.session["pemenang"] = "Seri"
+        else:
+            papan[indeks_cpu] = "O"
+
+            if cek_menang(papan):
+                request.session["pemenang"] = " Komputer"
+            elif "" not in papan:
+                request.session["pemenang"] = "Seri"
+            else:
+                request.session["giliran"] = " "
+
+    request.session["papan"] = papan
 
