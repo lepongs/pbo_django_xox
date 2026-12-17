@@ -8,21 +8,26 @@
     <link rel="stylesheet" href="{% static 'game_xox/xox.css' %}">
 </head>
 <body>
-    <main class="box">
+    <div class="box">
         <h1>Game XOX / Tic Tac Toe</h1>
         <hr>
-        <div id="game-board" class="grid">
-            <div data-cell-index="0" class="kotak"></div>
-            <div data-cell-index="1" class="kotak"></div>
-            <div data-cell-index="2" class="kotak"></div>
-            <div data-cell-index="3" class="kotak"></div>
-            <div data-cell-index="4" class="kotak"></div>
-            <div data-cell-index="5" class="kotak"></div>
-            <div data-cell-index="6" class="kotak"></div>
-            <div data-cell-index="7" class="kotak"></div>
-            <div data-cell-index="8" class="kotak"></div>
-        </div>
-        <button id="game-restart-button" class="reset">Restart Game</button>
-    </main>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid">
+                <button type="submit" name="cell" value="0" class="kotak"></button>
+                <button type="submit" name="cell" value="1" class="kotak"></button>
+                <button type="submit" name="cell" value="2" class="kotak"></button>
+                <button type="submit" name="cell" value="3" class="kotak"></button>
+                <button type="submit" name="cell" value="4" class="kotak"></button>
+                <button type="submit" name="cell" value="5" class="kotak"></button>
+                <button type="submit" name="cell" value="6" class="kotak"></button>
+                <button type="submit" name="cell" value="7" class="kotak"></button>
+                <button type="submit" name="cell" value="8" class="kotak"></button>
+            </div>
+
+            <button type="submit" name="action" value="restart" class="reset">Restart Game</button>
+        </form>
+    </div>
 </body>
 </html>
