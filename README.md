@@ -87,6 +87,10 @@ Akses aplikasi melalui alamat lokal `127.0.0.1:8000`.
 | 3 | **Rezky Aulia Azzahra** | @rzkyauliaaz |
 | 4 | **Rizki Ramadani** | @lovedanibjm-ops |
 
+AI yang digunakan:
+1. gemini
+2. copilot
+3. notebooklm
 ---
 
 *Dikembangkan untuk mata kuliah Pemrograman Berorientasi Objek (PBO).*
