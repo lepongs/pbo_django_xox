@@ -44,7 +44,7 @@ def random_choice(papan):
 def papan_xox(request):
 	if 'papan' not in request.session:
 		request.session['papan'] = [""] * 9
-		request.session['giliran'] = 'X'
+		request.session['giliran'] = '(X)'
 		request.session['pemenang'] = None
 
 # Fungsi untuk mereset papan, giliran, dan pemenang di session kembali ke kondisi awal
