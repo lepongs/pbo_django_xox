@@ -1,3 +1,6 @@
+import random
+
+
 # Fungsi untuk mengecek apakah ada 3 simbol sejajar (menang)
 
 def cek_menang(papan):
@@ -21,38 +24,87 @@ def cek_menang(papan):
     # Mengembalikan False jika tidak ada pola kemenangan yang terpenuhi
     return False
 
+def pilih_langkah_mudah(papan):
+    kosong = [i for i, isi in enumerate(papan) if isi == ""]
+    return random.choice(kosong) if kosong else None
+
+
+def pilih_langkah_sulit(papan):
+    kosong = [i for i, isi in enumerate(papan) if isi == ""]
+
+    if not kosong:
+        return None
+
+    # Dahulukan kemenangan O, lalu cegah kemenangan X.
+    for simbol in ("O", "X"):
+        for indeks in kosong:
+            papan_coba = papan.copy()
+            papan_coba[indeks] = simbol
+
+            if cek_menang(papan_coba):
+                return indeks
+
+    return random.choice(kosong)
+
 # Fungsi untuk menginisialisasi papan, giliran awal, dan status pemenang di session jika permainan belum dimulai
 def papan_xox(request):
-	if 'papan' not in request.session:
-		request.session['papan'] = [""] * 9
-		request.session['giliran'] = 'X'
-		request.session['pemenang'] = None
+    if "papan" not in request.session:
+        request.session["papan"] = [""] * 9
+        request.session["giliran"] = "X"
+        request.session["pemenang"] = None
+    request.session.setdefault("mode", None)
 
 # Fungsi untuk mereset papan, giliran, dan pemenang di session kembali ke kondisi awal
 def reset_papan(request):
-	request.session['papan'] = [""] * 9
-	request.session['giliran'] = 'X'
-	request.session['pemenang'] = None
+    request.session["papan"] = [""] * 9
+    request.session["giliran"] = "X"
+    request.session["pemenang"] = None
 
 # Fungsi untuk memproses langkah pemain pada indeks kotak yang diklik dan mengecek hasil permainan
 def langkah(request, indeks):
-	papan = request.session['papan']
-	giliran = request.session['giliran']
+    papan = request.session["papan"]
+    giliran = request.session["giliran"]
+    mode = request.session.get("mode")
 
-	if "" == papan[indeks] and request.session.get('pemenang') == None:
-		papan[indeks] = giliran
-		request.session['papan'] = papan
-	
-		if cek_menang(papan) == True:
-			request.session['pemenang'] = giliran
+    if not 0 <= indeks < len(papan):
+        return
 
-		elif "" not in papan:
-			request.session['pemenang'] = 'Seri'
+    if papan[indeks] != "" or request.session.get("pemenang") is not None:
+        return
+    if mode not in ("easy", "hard", "players"):
+        return
 
-		else:
-			if giliran == 'X':
-				request.session['giliran'] = 'O'
+    papan[indeks] = giliran
 
-			else:
-				request.session['giliran'] = 'X'
+    if cek_menang(papan):
+        request.session["pemenang"] = (
+            f"Pemain ({giliran})" if mode == "players" else "Pemain (X)"
+        )
+    elif "" not in papan:
+        request.session["pemenang"] = "Seri"
+
+    #menambahkan logika mode 2 player
+    elif mode == "players":
+        request.session["giliran"] = "O" if giliran == "X" else "X"
+
+    #menambahkan logika dari pilihan mode CPU mudah atau sulit 
+    else:
+        if mode == "easy":
+            indeks_cpu = pilih_langkah_mudah(papan)
+        else:
+            indeks_cpu = pilih_langkah_sulit(papan)
+
+        if indeks_cpu is None:
+            request.session["pemenang"] = "Seri"
+        else:
+            papan[indeks_cpu] = "O"
+
+            if cek_menang(papan):
+                request.session["pemenang"] = "CPU (O)"
+            elif "" not in papan:
+                request.session["pemenang"] = "Seri"
+            else:
+                request.session["giliran"] = "X"
+
+    request.session["papan"] = papan
 
