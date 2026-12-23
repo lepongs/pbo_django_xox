@@ -90,7 +90,7 @@ Akses aplikasi melalui alamat lokal `127.0.0.1:8000`.
 AI yang digunakan:
 1. gemini
 2. copilot
-3. notebooklm
+3. notebooklm 
 ---
 
 *Dikembangkan untuk mata kuliah Pemrograman Berorientasi Objek (PBO).*
