@@ -86,6 +86,7 @@ Akses aplikasi melalui alamat lokal `127.0.0.1:8000`.
 | 2 | **Tri Purnama** | @purnamasaritri71-art |
 | 3 | **Rezky Aulia Azzahra** | @rzkyauliaaz |
 | 4 | **Rizki Ramadani** | @lovedanibjm-ops |
+| 5 | **Syifa Nur'aini** | @syifanurainiofc |
 
 AI yang digunakan:
 1. gemini
